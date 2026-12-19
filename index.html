@@ -453,7 +453,16 @@
         letter-spacing: 1px;
         color: var(--text-color);
         text-decoration: none;
-        padding: 4px 4px;
+        width: 40px;
+        height: 40px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 0 0 1px;
+        border: 1.5px solid var(--text-color);
+        border-radius: 50%;
+        line-height: 1;
         z-index: 100;
         background-color: var(--bg-color);
         transition: background-color 0.2s, color 0.2s;
@@ -463,7 +472,7 @@
         
         .epk-button:hover {
         color: #FF3000;
-        text-decoration: underline;
+        text-decoration: none;
         border-color: #FF3000;
         }
 
