@@ -1,0 +1,6 @@
+name = "nathansolo-shop"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+# Secrets (set with `wrangler secret put`, never commit):
+#   STRIPE_WEBHOOK_SECRET, STRIPE_API_KEY (restricted, read-only), GELATO_API_KEY, PRODUCTS
+# Optional vars: GELATO_ORDER_TYPE ("draft" default, "order" = live), SHIPMENT_METHOD
