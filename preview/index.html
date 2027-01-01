@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nathan Solo (preview)</title>
+    <meta name="description"
+        content="Nathan Solo: hardware techno live act and DJ from Lausanne. Laptop-free live sets between techno, electro, ambient and dub, plus audio-reactive AV shows. Booking via nathansolo.com.">
+    <meta property="og:title" content="Nathan Solo">
+    <meta property="og:description" content="Hardware techno live act and DJ from Lausanne. Booking via nathansolo.com.">
+    <meta property="og:image" content="https://nathansolo.com/NS.jpg">
+    
+    <meta property="og:type" content="website">
+   
+    <link rel="preload" href="../AlteHaasGrotesk_Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    
+    <style>
+
+        @font-face {
+    font-family: 'AlteHaasGrotesk';
+    src: url('../AlteHaasGrotesk_Bold.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #f0f0f0;
+            --text-color: #000000;
+            --accent-color: #FF3000;
+            --border-color: #000000;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'AlteHaasGrotesk', Helvetica, sans-serif;
+            margin: 32px;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .header {
+            margin: 0;
+        }
+
+        .title,
+        .main {
+            font-size: 10vh;
+            letter-spacing: -0.5px;
+            line-height: 10vh;
+            margin: 0;
+        }
+
+        .perex {
+            max-width: 750px;
+            font-size: 5vh;
+            line-height: 5vh;
+            letter-spacing: 0;
+            margin-bottom: 5vh;
+        }
+
+        .nav {
+            margin: 0 0 0 -7px;
+        }
+
+        .nav-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            line-height: 0.8em;
+        }
+
+        .nav-item {
+            margin: 0px;
+        }
+
+        .link-menu,
+        .link-menu:visited {
+            color: #FF3000;
+            text-decoration: none;
+        }
+
+        .link-menu:hover,
+        .link-menu:active {
+            color: white;
+            background-color: #FF3000;
+        }
+
+        .top-button {
+            text-align: center;
+            letter-spacing: 0;
+            font-size: 36px;
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 80px;
+            padding: 30px 40px;
+            cursor: pointer;
+            font-family: Helvetica, sans-serif;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s, color 0.3s;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .top-button.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .top-button p {
+            margin: 0;
+            color: black;
+        }
+
+        .top-button:hover {
+            background-color: black;
+        }
+
+        .top-button:hover p {
+            color: white;
+        }
+
+        .about-section {
+            text-align: left;
+            font-size: 24px;
+            letter-spacing: -2px;
+            line-height: 1em;
+            margin: 0;
+        }
+
+        .paragraph {
+            max-width: 680px;
+            font-size: 17px;
+            line-height: 20px;
+            padding-left: 20px;
+            letter-spacing: 0;
+            text-indent: -20px;
+        }
+
+        .paragraph a,
+        .paragraph a:link,
+        .paragraph a:visited,
+        .paragraph a:active {
+            color: var(--text-color);
+            text-decoration: underline;
+        }
+
+        .paragraph a:hover {
+            color: white;
+            background-color: #FF3000;
+        }
+
+        /* ── LISTEN SECTION ── */
+        .listen-section {
+            margin-top: 64px;
+        }
+
+        .listen-label {
+            font-size: 11px;
+            font-family: monospace;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .listen-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .listen-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .listen-item-label {
+            font-size: 11px;
+            font-family: monospace;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            color: var(--text-color);
+        }
+
+        .listen-item iframe {
+            width: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* ── AV SECTION ── */
+        .av-section {
+            margin-top: 64px;
+            background: #000;
+            color: #fff;
+            padding: 24px 16px 28px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .av-section .listen-label {
+            color: #7da2a3;
+        }
+
+        .av-item video,
+        .av-item img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            background: #111;
+        }
+
+        .av-text {
+            max-width: 680px;
+            font-size: 17px;
+            line-height: 20px;
+            margin-top: 16px;
+        }
+
+        .av-text a {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .av-text a:hover {
+            color: white;
+            background-color: #FF3000;
+        }
+
+        /* ── COLUMNS ── */
+        .columns-container {
+            display: flex;
+            gap: 16px;
+            width: 100%;
+            padding-top: 64px;
+        }
+
+        .columns-container a,
+        .columns-container a:link,
+        .columns-container a:visited,
+        .columns-container a:active {
+            color: #FF3000;
+            text-decoration: none;
+        }
+
+        .columns-container a:hover {
+            color: white;
+            background-color: #FF3000;
+        }
+
+        /* ── GIGLIST / RELEASES ── */
+        .giglist,
+        .releases {
+            flex: 1;
+            font-family: monospace;
+            font-weight: 300;
+            font-size: 11px;
+            background-color: transparent;
+        }
+
+        /* Column header */
+        .col-header {
+            font-size: 11px;
+            font-family: monospace;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 0 0 8px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* Year accordion */
+        .year-block {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .year-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 6px 0;
+            font-size: 11px;
+            font-family: monospace;
+            font-weight: 700;
+            letter-spacing: 1px;
+            user-select: none;
+        }
+
+        .year-toggle:hover {
+            color: #FF3000;
+        }
+
+        .year-arrow {
+            font-size: 10px;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+
+        .year-content {
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease;
+        }
+
+        .year-content.open {
+            max-height: 2000px;
+        }
+
+        .year-arrow.open {
+            transform: rotate(90deg);
+        }
+
+        .gig-entry,
+        .release-entry {
+            margin: 0;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+            line-height: 1.4em;
+            font-size: 11px;
+            font-family: monospace;
+            font-weight: 300;
+        }
+
+        .gig-upcoming {
+            color: #FF3000;
+            font-weight: 700;
+        }
+
+        .gig-entry:last-child,
+        .release-entry:last-child {
+            border-bottom: none;
+        }
+
+        /* Merch */
+        .merch-albums {
+            margin-top: 32px;
+        }
+
+        .merch-label {
+            font-size: 11px;
+            font-family: monospace;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 0 0 8px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            max-width: 320px;
+            margin-top: 8px;
+        }
+
+        .album-item {
+            display: block;
+            text-align: center;
+            font-family: monospace;
+            font-size: 11px;
+            font-weight: 300;
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 8px;
+            border-radius: 6px;
+            background: var(--card-bg);
+            transition: background-color 0.25s, color 0.25s;
+        }
+
+        .album-item:hover {
+            background-color: #FF3000;
+            color: white;
+        }
+
+        .album-item img {
+            width: 100%;
+            max-width: 120px;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto 4px;
+        }
+
+        .album-item:hover img {
+            border-color: white;
+        }
+
+        /* ── PROFILE PHOTO ── */
+        .profile-photo {
+            position: fixed;
+            width: 29.25vh;
+            height: 29.25vh;
+            border-radius: 50%;
+            background-image: url('../NS.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: -10;
+            pointer-events: none;
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            font-size: 11px;
+            text-align: left;
+            margin-top: 60px;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        .footer a,
+        .footer a:visited {
+            color: var(--text-color);
+        }
+
+        .footer a:hover {
+            color: white;
+            background-color: #FF3000;
+        }
+
+        .epk-button {
+        position: fixed;
+        top: 10px;
+        right: 20px;
+        font-family: monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: var(--text-color);
+        text-decoration: none;
+        width: 40px;
+        height: 40px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 0 0 1px;
+        border: 1.5px solid var(--text-color);
+        border-radius: 50%;
+        line-height: 1;
+        z-index: 100;
+        background-color: var(--bg-color);
+        transition: background-color 0.2s, color 0.2s;
+        }
+
+
+        
+        .epk-button:hover {
+        color: #FF3000;
+        text-decoration: none;
+        border-color: #FF3000;
+        }
+
+        /* ── MOBILE ── */
+        @media only screen and (max-width: 770px) {
+            body {
+                margin-left: 10px !important;
+                margin-right: 10px !important;
+            }
+
+            .top-button {
+                display: none !important;
+            }
+
+            .profile-photo {
+                width: 14.625vh;
+                height: 14.625vh;
+            }
+
+            .title,
+            .main {
+                font-size: 9vw;
+                letter-spacing: -0.5px;
+                line-height: 9vw;
+                text-align: left;
+            }
+
+            .perex {
+                font-size: 7vw;
+                line-height: 7vw;
+                letter-spacing: 0;
+                max-width: none;
+            }
+
+            .listen-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .columns-container {
+                flex-direction: column !important;
+                gap: 32px;
+                padding-top: 24px;
+            }
+
+            .giglist,
+            .releases {
+                flex: none !important;
+                width: 100% !important;
+            }
+
+            .merch-albums {
+                margin-top: 24px;
+            }
+
+            .album-grid {
+                gap: 10px;
+                max-width: 100%;
+            }
+
+            .footer {
+                margin-left: 0;
+            }
+        }
+
+
+        /* ── BOOKER HERO ── */
+        .hero-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-right:56px; }
+        .hero-title { font-size:10vh; line-height:10vh; letter-spacing:-0.5px; margin:0; }
+        .hero-title a, .hero-title a:visited { color:#FF3000; text-decoration:none; }
+        .hero-title a:hover { color:#fff; background:#FF3000; }
+        .hero-sub { font-size:17px; line-height:20px; margin:10px 0 0; max-width:680px; }
+        .hero-clip { position:relative; margin:24px 0 0; max-width:640px; background:#000; aspect-ratio:16/9; overflow:hidden; cursor:pointer; border:0; padding:0; width:100%; display:block; }
+        .hero-clip img { width:100%; height:100%; object-fit:cover; display:block; opacity:.85; }
+        .hero-clip iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+        .hero-clip .play { position:absolute; left:0; bottom:0; background:#FF3000; color:#fff; font-family:inherit; font-size:20px; letter-spacing:-0.3px; padding:10px 16px; }
+        .hero-label { font-family:monospace; font-size:11px; letter-spacing:1px; font-weight:700; margin:36px 0 8px; padding-bottom:8px; border-bottom:2px solid #000; }
+        .hero-dates .d { display:block; font-size:7.2vw; line-height:.95; letter-spacing:-0.5px; color:#000; text-decoration:none; margin:0; }
+        .hero-dates .d span { color:#FF3000; }
+        .hero-dates a.d:hover span { color:#fff; background:#FF3000; }
+        .played { font-size:17px; line-height:22px; margin:14px 0 0; max-width:680px; }
+        .played b { font-family:monospace; font-size:11px; letter-spacing:1px; margin-right:6px; }
+        .big-actions { margin:28px 0 0 -4px; }
+        .big-actions a { display:block; font-size:10vw; line-height:.92; letter-spacing:-0.5px; color:#000; text-decoration:none; }
+        .big-actions a span { color:#FF3000; }
+        .big-actions a:hover span { color:#fff; background:#FF3000; }
+        .socials { font-family:monospace; font-size:12px; letter-spacing:.5px; margin:28px 0 0; display:flex; flex-wrap:wrap; gap:4px 14px; }
+        .socials a { color:#FF3000; text-decoration:none; }
+        .socials a:hover { color:#fff; background:#FF3000; }
+        .epk-button{position:absolute !important;}
+        @media (min-width:771px){
+            .hero-title{font-size:10vh;line-height:10vh}
+            .hero-dates .d{font-size:6.2vh;line-height:1}
+            .big-actions a{font-size:10vh}
+        }
+        @media (max-width:770px){
+            .hero-title{font-size:13vw;line-height:12vw}
+            .hero-dates .d{font-size:8.2vw}
+            .big-actions a{font-size:11.5vw}
+            .profile-photo{width:9vh !important;height:9vh !important;}
+        }
+        .profile-photo{transition:opacity .4s;}
+        .profile-photo.away{opacity:0;}
+    </style>
+</head>
+
+<body>
+    <main class="main">
+        <header class="hero-top">
+            <h1 class="hero-title">Nathan Solo <a href="#contact" class="js-mail" data-u="solo.catalogue" data-d="moc.liamg">Booking</a></h1>
+        </header>
+        <p class="hero-sub">Hardware techno live act and DJ from Lausanne. Laptop-free sets on machines, 1 to 5 hours, plus audio-reactive AV shows.</p>
+        <a href="../epk" class="epk-button">EPK</a>
+
+        <button class="hero-clip" id="heroClip" aria-label="Play live set at HÖR Berlin">
+            <img src="../Images/image18.jpg" alt="Nathan Solo playing live on hardware" style="object-position:center 60%">
+            <span class="play">▶ Watch a live set</span>
+        </button>
+
+        <p class="hero-label">NEXT SHOWS</p>
+        <div class="hero-dates">
+            <a class="d" href="https://www.usineagaz.ch" target="_blank" rel="noopener">27 Feb <span>Usine à Gaz, Nyon</span></a>
+            <a class="d" href="https://www.elysia.ch/" target="_blank" rel="noopener">27 Mar <span>Elysia, Basel</span></a>
+        </div>
+        <p class="played"><b>PLAYED</b>La Gravière, Pyxis, Festival Interstellaire, MSBWB, Cross Club Prague, HÖR Berlin</p>
+
+        <nav class="big-actions">
+            <a href="https://drive.google.com/drive/folders/1Jk-ggkNWmkN3DXP2xkK7u6oQLh5hCty0?usp=sharing" target="_blank">Presskit <span>EPK</span></a>
+            <a href="../linear-compositions/">AV <span>Linear Compositions</span></a>
+            <a href="#listen">Listen <span>Releases</span></a>
+        </nav>
+        <p class="socials">
+            <a href="https://soundcloud.com/nathansolo" target="_blank">Soundcloud</a>
+            <a href="https://open.spotify.com/artist/3euHO10Lb3h6jTzCuXojWW" target="_blank">Spotify</a>
+            <a href="https://nathansolo.bandcamp.com/" target="_blank">Bandcamp</a>
+            <a href="https://youtube.com/@nathansolo1230" target="_blank">Youtube</a>
+            <a href="https://instagram.com/nathansolo_live" target="_blank">Instagram</a>
+            <a href="https://www.tiktok.com/@nathansolo_live" target="_blank">TikTok</a>
+            <a href="https://ra.co/dj/nathansolo" target="_blank">RA</a>
+            <a href="https://mixcloud.com/SOL-000000/" target="_blank">Mixcloud</a>
+        </p>
+        <section id="about" class="about-section" style="margin-top:56px">
+            <p class="perex">
+                Nathan Solo is a hardware techno live act and DJ based in Lausanne, with roots in Prague's warehouse scene.
+            </p>
+            <p class="paragraph">
+                His live sets are played entirely on machines, with no laptop: Elektron Octatrack and Syntakt, a modular
+                synthesizer, an OTO Boum and an effects pedal. Patterns are built, stretched and broken in real time, moving between techno, electro,
+                ambient and dub. Sets run from one hour to two, and his longest live jam lasted five hours.
+            </p>
+            <p class="paragraph">
+                Not Han Solo, though he also travels the galaxy alone with a furry companion. Two differences: it's a cat,
+                and it stays home.
+            </p>
+            <p class="paragraph">
+                Born on planet Prague and based on planet Lausanne, he brings his spaceship to the edges of the unirave on
+                demand. The sound is dark as deep space and gritty as the rings of Saturn: hard as uncut diamonds, or calm
+                as the Milky Way when the sun demands it. Classic Berlin-system techno meets Neptunian electro, with nods to
+                Raster-Noton, Semantica and the Slavic lo-fi of Russian Torrent Records.
+            </p>
+            <p class="paragraph">
+                A graphic designer by trade, he builds audio-reactive visuals for his own AV shows and for music collectives
+                and galleries. In Lausanne he co-founded <a href="https://www.pulserecords.ch" target="_blank">Pulse Records</a>,
+                which releases music digitally and on cassette, alongside zines and streetwear. His latest release is the
+                Theropodos EP (2025).
+            </p>
+            <p class="paragraph">
+                Booking and bounty prices: <a href="#contact" class="js-mail" data-u="solo.catalogue" data-d="moc.liamg">send an e-mail</a>.
+                The tech rider, photos and bio are in the <a href="../epk">EPK</a>.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- ── AV SECTION ── -->
+    <section class="listen-section av-section" id="linear-compositions">
+        <p class="listen-label">AV SHOW — LINEAR COMPOSITIONS</p>
+        <div class="listen-grid">
+            <a class="listen-item av-item" href="../linear-compositions/">
+                <video src="../linear-compositions/hd/LC_A1.mp4" poster="../linear-compositions/still-A1.jpg"
+                    autoplay muted loop playsinline preload="metadata"
+                    aria-label="Linear Compositions: coloured lines drawing themselves on black"></video>
+            </a>
+            <a class="listen-item av-item" href="../linear-compositions/">
+                <img src="../linear-compositions/still-A3.jpg" loading="lazy"
+                    alt="Linear Compositions still: coloured lines circling a centre on black">
+            </a>
+            <a class="listen-item av-item" href="../linear-compositions/">
+                <img src="../linear-compositions/still-G3.jpg" loading="lazy"
+                    alt="Linear Compositions still: a grid of lines lit by a scanning front">
+            </a>
+        </div>
+        <p class="av-text">
+            An audio-reactive exploration of linear compositions, in which Matěj Moravec merges his graphic design practice with the music he makes as Nathan Solo.
+            <a href="../linear-compositions/">Videos, press release and tech rider</a>.
+        </p>
+    </section>
+
+    <!-- ── LISTEN SECTION ── -->
+    <section class="listen-section">
+        <p class="listen-label" id="listen">LISTEN</p>
+        <div class="listen-grid">
+            
+		<div class="listen-item">
+                <span class="listen-item-label">Live Set at HÖR Berlin</span>
+                <iframe width="100%" height="120" src="https://www.youtube.com/embed/9ZhgAdzYvOc?si=ayDmj5N-kJWjXNKO"
+                    title="Nathan Solo Live Set at HÖR Berlin" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+            </div>
+           
+		<div class="listen-item">
+                <span class="listen-item-label">Live Set at Lakeside Basement Geneva</span>
+                <iframe width="100%" height="120" src="https://www.youtube.com/embed/WzzAEtYW5hA"
+                    title="Nathan Solo Live Set" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+            </div>
+           
+		<div class="listen-item">
+                <span class="listen-item-label">Latest EP — Theropodos</span>
+            <iframe style="border: 0; width: 100%; height: 120px;"
+                src="https://bandcamp.com/EmbeddedPlayer/album=1131504439/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/"
+                seamless><a href="https://pulserecords.bandcamp.com/album/theropodos">Theropodos by Nathan Solo</a></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="listen-section">
+        <div class="listen-grid">
+
+        <div class="listen-item">
+                <span class="listen-item-label">DJ Set — Manifesto / Fonoteca</span>
+                <iframe width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay"
+                    src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/manifesto-official/nathan-solo-cz-fonoteca&color=%23FF3000&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
+            </div>
+
+		<div class="listen-item">
+                <span class="listen-item-label">Album — Audio Research Tactics</span>			
+		<iframe width="100%" height="120px" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A1876477565&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true">
+		</iframe>
+			<div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/nathansolo" title="Nathan Solo" target="_blank" style="color: #cccccc; text-decoration: none;">Nathan Solo</a> · <a href="https://soundcloud.com/nathansolo/sets/art-audio-research-tactics" title="A.R.T. (Audio Research Tactics)" target="_blank" style="color: #cccccc; text-decoration: none;">A.R.T. (Audio Research Tactics)</a>
+			</div>
+		</div>
+           
+	    <div class="listen-item">
+                <span class="listen-item-label">DJ Set — Shella Radio</span>
+                <iframe width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A1999550891&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true">
+			</iframe>
+				<div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/shella-radio" title="Shella Radio" target="_blank" style="color: #cccccc; text-decoration: none;">Shella Radio</a> · <a href="https://soundcloud.com/shella-radio/shella-invites-nathan-solo" title="Shella Invites: Nathan Solo | Shella Radio 02.01.2025" target="_blank" style="color: #cccccc; text-decoration: none;"></a>
+				</div>
+        </div>
+        </div>
+    </section>
+
+    <!-- ── COLUMNS ── -->
+    <div class="columns-container">
+
+        <!-- SHOWS -->
+        <div class="giglist">
+            <p class="col-header">SHOWS</p>
+
+            <div class="year-block">
+                <div class="year-toggle open-by-default" data-year="2027">
+                    <span>2027</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry"><span class="gig-upcoming">UPCOMING</span> 27 Mar - <a href="https://www.elysia.ch/" target="_blank" rel="noopener">Elysia, Basel, CH</a></p>
+                    <p class="gig-entry"><span class="gig-upcoming">UPCOMING</span> 27 Feb - <a href="https://www.usineagaz.ch" target="_blank" rel="noopener">Usine à Gaz, Nyon, CH</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle open-by-default" data-year="2026">
+                    <span>2026</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">11 Dec - <a href="https://lagraviere.ch" target="_blank" rel="noopener">La Gravière w/ Tools of Resistance, Geneva, CH</a></p>
+                    <p class="gig-entry">05 Dec - <a href="https://lagraviere.ch" target="_blank" rel="noopener">AV show w/ Tools of Resistance (T.O.R.), La Gravière, Geneva, CH</a></p>
+                    <p class="gig-entry">04 Dec - <a href="https://pyxis.art/cafe/" target="_blank" rel="noopener">Pyxis - AV Show w/ e-garbage, Lausanne, CH</a></p>
+                    <p class="gig-entry">21 Nov - <a href="https://www.folnui.com" target="_blank" rel="noopener">Linear Compositions (live AV), Folnui Interstellaire, Le Pavillon Bleu, Geneva, CH</a></p>
+                    <p class="gig-entry">07 Nov - <a href="https://msbwb.ch" target="_blank" rel="noopener">Live b2b w/ Isolated Lines, MSBWB, Lausanne, CH</a></p>
+                    <p class="gig-entry">02 Oct - <a href="https://ra.co/events/2531001" target="_blank" rel="noopener">Local Headz, Le Zoo / L'Usine, Geneva, CH</a></p>
+                    <p class="gig-entry">01 May - <a href="https://lagraviere.ch" target="_blank" rel="noopener">La Gravière w/ Olympe4000, Geneva, CH</a></p>
+                    <p class="gig-entry">06 Mar - <a href="https://www.folnui.com" target="_blank" rel="noopener">Folnui w/ Structurals AV laser show, Geneva, CH</a></p>
+                    <p class="gig-entry">17 Feb - <a href="https://ra.co/events/2360145" target="_blank" rel="noopener">Cross Club, Prague, CZ</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="2025">
+                    <span>2025</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">14 Nov - <a href="https://www.fuchs2.cz" target="_blank" rel="noopener">F2 w/ Vrill, Prague, CZ</a></p>
+                    <p class="gig-entry">07 Nov - <a href="https://ra.co/events/2281707" target="_blank" rel="noopener">Modu-lair, HRTL release party, BikeJesus, Prague, CZ</a></p>
+                    <p class="gig-entry">30 Aug - <a href="https://msbwb.ch" target="_blank" rel="noopener">Live at MSBWB, Lausanne, CH</a></p>
+                    <p class="gig-entry">04 Aug - <a href="https://trnstn.ch" target="_blank" rel="noopener">Live at radio TRNSTN, Fribourg, CH</a></p>
+                    <p class="gig-entry">11 Jul - Acidelika Festival, CZ</p>
+                    <p class="gig-entry">14 Jun - <a href="https://www.ladecadanse.ch/event/evenement.php?idE=486228" target="_blank" rel="noopener">Basswars w/ Sandrien, Rooftop 105, Geneva, CH</a></p>
+                    <p class="gig-entry">15 May - <a href="https://www.ladecadanse.ch/evenement.php?idE=484180" target="_blank" rel="noopener">L'Écurie w/ Pulse Records, Geneva, CH</a></p>
+                    <p class="gig-entry">02 May - <a href="https://www.fuchs2.cz/events/techno-alliance-synthetic-sin-ufo95-zuzana-hakl-midirama-citty-nathan-solo" target="_blank" rel="noopener">Fuchs2, Prague, CZ</a></p>
+                    <p class="gig-entry">26 Apr - <a href="https://www.pulserecords.ch" target="_blank" rel="noopener">Pulse / Bleu Lagon, Le Romandie, Lausanne, CH</a></p>
+                    <p class="gig-entry">19 Apr - Secret Rave, Lausanne, CH</p>
+                    <p class="gig-entry">11 Apr - Czech Psychedelic Association, Prague, CZ</p>
+                    <p class="gig-entry">28 Mar - <a href="https://allevents.in/brno/omen-w-nathan-solo-live/200027977163106" target="_blank" rel="noopener">OMEN, Brno, CZ</a></p>
+                    <p class="gig-entry">01 Mar - <a href="https://www.crossclub.cz" target="_blank" rel="noopener">Cross Club w/ Stimming, Prague, CZ</a></p>
+                    <p class="gig-entry">28 Feb - Voiid, Lausanne, CH</p>
+                    <p class="gig-entry">11 Jan - <a href="https://www.pulserecords.ch" target="_blank" rel="noopener">Pavillon / Pulse Records, Zine Release, Lausanne, CH</a></p>
+                    <p class="gig-entry">02 Jan - <a href="https://www.youtube.com/@ShellaRadio" target="_blank" rel="noopener">Radio Shella, Prague, CZ</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="2024">
+                    <span>2024</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">31 Dec - <a href="https://ra.co/events/2035757" target="_blank" rel="noopener">Komiks Warehouse Rave, Prague</a></p>
+                    <p class="gig-entry">30 Nov - <a href="https://www.youtube.com/watch?v=WzzAEtYW5hA" target="_blank" rel="noopener">Lakeside Basement, Geneva</a></p>
+                    <p class="gig-entry">23 Nov - Animal Social, Lyon</p>
+                    <p class="gig-entry">08 Nov - OnVaOu, Lausanne</p>
+                    <p class="gig-entry">19 Oct - Grau Series, Prague</p>
+                    <p class="gig-entry">14 Sep - <a href="https://www.pulserecords.ch" target="_blank" rel="noopener">OnVaOu, Release Party / Pulse Records, Lausanne</a></p>
+                    <p class="gig-entry">13 Jul - <a href="https://www.pulserecords.ch" target="_blank" rel="noopener">Motel Campo w/ Pulse Records, Geneva</a></p>
+                    <p class="gig-entry">07 Jul - <a href="https://www.youtube.com/@ShellaRadio" target="_blank" rel="noopener">Radio Shella, Praha</a></p>
+                    <p class="gig-entry">29 Jun - <a href="https://www.couronnedor.ch" target="_blank" rel="noopener">Couronne D'Or, Lausanne</a></p>
+                    <p class="gig-entry">28 Jun - <a href="https://www.pulserecords.ch" target="_blank" rel="noopener">Pulse 6, Lausanne</a></p>
+                    <p class="gig-entry">21 Jun - Superette, Lausanne</p>
+                    <p class="gig-entry">07 Jun - <a href="https://ra.co/clubs/112816" target="_blank" rel="noopener">Central Station, Geneva</a></p>
+                    <p class="gig-entry">31 May - <a href="https://ra.co/events/1933876" target="_blank" rel="noopener">Jenemar Passejour, Prague</a></p>
+                    <p class="gig-entry">25 May - Nyx, Lausanne</p>
+                    <p class="gig-entry">24 May - <a href="https://msbwb.ch" target="_blank" rel="noopener">MSBWB, Lausanne</a></p>
+                    <p class="gig-entry">12 Apr - <a href="https://www.pulserecords.ch" target="_blank" rel="noopener">Pulse 5, Le Bourg</a></p>
+                    <p class="gig-entry">23 Mar - <a href="https://ra.co/clubs/112816" target="_blank" rel="noopener">Central Station, Geneva</a></p>
+                    <p class="gig-entry">15 Mar - ARTIPHYS, EPFL, Renens</p>
+                    <p class="gig-entry">24 Feb - <a href="https://www.pulserecords.ch" target="_blank" rel="noopener">Pulse 4 w/ Leart Rama</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="2023">
+                    <span>2023</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">31 Dec - <a href="https://ra.co/events/1819486" target="_blank" rel="noopener">NYE, Republic Boat, Prague</a></p>
+                    <p class="gig-entry">31 Dec - <a href="https://ra.co/events/1810330" target="_blank" rel="noopener">NYE, Komiks & NYE</a></p>
+                    <p class="gig-entry">15 Dec - Les Raveries, Fribourg, CH</p>
+                    <p class="gig-entry">03 Nov - <a href="https://www.pulserecords.ch" target="_blank" rel="noopener">Pulse3 w Voiski, Lausanne, CH</a></p>
+                    <p class="gig-entry">28 Oct - Noubar, Lausanne</p>
+                    <p class="gig-entry">05 Oct - <a href="https://ra.co/clubs/26105" target="_blank" rel="noopener">Machines 3, Le Bourg, Lausanne, CH</a></p>
+                    <p class="gig-entry">01 Sep - <a href="https://electrosanne.ch" target="_blank" rel="noopener">Electrosanne, Lausanne, CH</a></p>
+                    <p class="gig-entry">26 Aug - <a href="https://www.pulserecords.ch" target="_blank" rel="noopener">Pulse2, Le Bourg, Lausanne, CH</a></p>
+                    <p class="gig-entry">19 Aug - Atelier, DJset, Lausanne, CH</p>
+                    <p class="gig-entry">08 Jul - <a href="https://www.pulserecords.ch" target="_blank" rel="noopener">Pulse1, Le Bourg, Lausanne, CH</a></p>
+                    <p class="gig-entry">04 Jul - Petrohradska, Prague, CH</p>
+                    <p class="gig-entry">30 Jun - <a href="https://ra.co/clubs/127759" target="_blank" rel="noopener">Folklor, Lausanne, CH</a></p>
+                    <p class="gig-entry">16 Jun - <a href="https://www.ladecadanse.ch/evenement.php?idE=401138" target="_blank" rel="noopener">L'Ecurie, Geneva, CH</a></p>
+                    <p class="gig-entry">03 May - AcidCafe, Prague, CH</p>
+                    <p class="gig-entry">18 May - <a href="https://ra.co/clubs/26105" target="_blank" rel="noopener">Le Bourg, Lausanne, CH</a></p>
+                    <p class="gig-entry">10 May - Canal 54, Geneva, CH</p>
+                    <p class="gig-entry">12 Mar - <a href="https://trnstn.ch" target="_blank" rel="noopener">TRNST Radio, Fribourg, CH</a></p>
+                    <p class="gig-entry">30 Mar - <a href="https://ra.co/clubs/26105" target="_blank" rel="noopener">Machines 2, Le Bourg, Lausanne</a></p>
+                    <p class="gig-entry">28 Jan - <a href="https://www.usine.ch" target="_blank" rel="noopener">Elena Colombi, NS - Zoo, Geneve, CH</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="2022">
+                    <span>2022</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">31 Dec - Here n There, NYE, Praha, CZ</p>
+                    <p class="gig-entry">12 Nov - <a href="https://anka.li/2022/11/noise-kitchen-farewell/" target="_blank" rel="noopener">NoiseKitchen Farewell, Praha, CZ</a></p>
+                    <p class="gig-entry">28 Oct - <a href="https://ra.co/clubs/26105" target="_blank" rel="noopener">Machines au Bourg, Lausanne, CH</a></p>
+                    <p class="gig-entry">14 Sep - MCRT, NS, Grid, Prague</p>
+                    <p class="gig-entry">09 Sep - <a href="https://ra.co/events/1522218" target="_blank" rel="noopener">Shotgun Festival, CZ</a></p>
+                    <p class="gig-entry">07 Jul - <a href="https://2022.festivalcite.ch" target="_blank" rel="noopener">Festival de la Cité - Lausanne</a></p>
+                    <p class="gig-entry">16 Jun - <a href="https://www.mixcloud.com/looseantenna/" target="_blank" rel="noopener">LooseAntenna - Nein Lifes 5</a></p>
+                    <p class="gig-entry">09 Jun - Pavillon bar, Lausanne</p>
+                    <p class="gig-entry">29 May - Attic, Geneva</p>
+                    <p class="gig-entry">25 May - <a href="https://www.mixcloud.com/looseantenna/" target="_blank" rel="noopener">LooseAntenna - Nein Lifes 4</a></p>
+                    <p class="gig-entry">11 May - <a href="https://hoer.live" target="_blank" rel="noopener">HÖR, Berlin</a></p>
+                    <p class="gig-entry">21 Apr — <a href="https://www.mixcloud.com/looseantenna/" target="_blank" rel="noopener">LooseAntenna - Nein Lifes 3</a></p>
+                    <p class="gig-entry">22 Apr — Tetris / FM, Prague</p>
+                    <p class="gig-entry">14 Apr — <a href="https://operator-radio.com" target="_blank" rel="noopener">Operator Radio, Rotterdam</a></p>
+                    <p class="gig-entry">24 Mar — <a href="https://www.mixcloud.com/looseantenna/" target="_blank" rel="noopener">LooseAntenna - Nein Lifes 2</a></p>
+                    <p class="gig-entry">24 Feb - <a href="https://www.mixcloud.com/looseantenna/" target="_blank" rel="noopener">LooseAntenna / Ukraine Special</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="2021">
+                    <span>2021</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">04 Dec - <a href="https://www.mixcloud.com/looseantenna/" target="_blank" rel="noopener">LooseAntenna at LeGram 4 / Renens, CH</a></p>
+                    <p class="gig-entry">13 Nov - <a href="https://www.mixcloud.com/looseantenna/" target="_blank" rel="noopener">LooseAntenna at LeGram 3 / Renens, CH</a></p>
+                    <p class="gig-entry">09 Oct - <a href="https://www.mixcloud.com/looseantenna/" target="_blank" rel="noopener">LooseAntenna at LeGram 2 / Renens, CH</a></p>
+                    <p class="gig-entry">01 Oct - <a href="https://anka.li/2021/10/anormal-vril-live-monoloc-cecilia-tosh-pink-concrete/" target="_blank" rel="noopener">Anormal w/ Vril / Ankali, CZ</a></p>
+                    <p class="gig-entry">04 Sep - <a href="https://allevents.in/prague/noise-kitchen-festival-2021-rewire-prague/200021281545258" target="_blank" rel="noopener">Noise Kitchen Festival / Prague, CZ</a></p>
+                    <p class="gig-entry">03 Sep - TRSY Festival, CZ</p>
+                    <p class="gig-entry">21 Aug - <a href="https://www.mixcloud.com/looseantenna/" target="_blank" rel="noopener">LooseAntenna at LeGram 1 / Renens, CH</a></p>
+                    <p class="gig-entry">28 Jun - <a href="https://www.meetfactory.cz" target="_blank" rel="noopener">TEPE Meetfactory / Praha, CZ</a></p>
+                    <p class="gig-entry">11 Jun - Festival Michalský Výpad, CZ</p>
+                    <p class="gig-entry">14 Feb - Palacio Palace, Livestream</p>
+                    <p class="gig-entry">23 Jan - <a href="https://www.mixcloud.com/looseantenna/" target="_blank" rel="noopener">Loose Antenna, Lausanne</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="2020">
+                    <span>2020</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">08 Aug - Taciturn, Livestream, Lausanne</p>
+                    <p class="gig-entry">10 Jul - яαω6тεм, CZ</p>
+                    <p class="gig-entry">21 Feb - <a href="https://goout.net/en/xyz-nights-nathan-solo+oliver-torr+st-jakob/szlswop/" target="_blank" rel="noopener">XYZ Nights / Prague, CZ</a></p>
+                    <p class="gig-entry">24 Jan - Luft w/ Oliver Torr, CZ</p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="2019">
+                    <span>2019</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">24 Jan - Varg2™, яαω6тεм Underdogs', CZ</p>
+                    <p class="gig-entry">29 Nov - <a href="https://ra.co/events/1351239" target="_blank" rel="noopener">CUKR Modul / Prague, CZ</a></p>
+                    <p class="gig-entry">15 Oct - Space Dance Lausanne, CH</p>
+                    <p class="gig-entry">21 Jun - Fete de la musique, Lausanne, CH</p>
+                    <p class="gig-entry">17 May - <a href="https://anka.li/" target="_blank" rel="noopener">ONYX x Ankali: Kwartz, Ankali / CZ</a></p>
+                    <p class="gig-entry">18 Jan - <a href="https://wave.rozhlas.cz" target="_blank" rel="noopener">Scéna s Mikem Cornerem / Radio Wave</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="2018">
+                    <span>2018</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">22 Dec - <a href="https://anka.li/2018/12/kmitocet-1-2-ralp/" target="_blank" rel="noopener">Kmitočet 0.3 w/ Ralp, Ankali, CZ</a></p>
+                    <p class="gig-entry">07 Dec - <a href="https://lunchmeatfestival.cz" target="_blank" rel="noopener">Lunchmeat Festival w/ Emptyset, CZ</a></p>
+                    <p class="gig-entry">03 Nov - <a href="https://altenburg1964.cz" target="_blank" rel="noopener">Closing Altenburg, CZ</a></p>
+                    <p class="gig-entry">20 Oct - <a href="https://altenburg1964.cz" target="_blank" rel="noopener">ONYX RAVE, Altenburg 1964 / Prague</a></p>
+                    <p class="gig-entry">28 Sep - <a href="https://www.radio1.cz" target="_blank" rel="noopener">Temno / Radio 1 / Prague, CZ</a></p>
+                    <p class="gig-entry">22 Sep - Møreti, Sinnan, NS & St.Jakob, CZ</p>
+                    <p class="gig-entry">09 Sep - <a href="https://ra.co/clubs/136290" target="_blank" rel="noopener">909 at Wildt, Prague, CZ</a></p>
+                    <p class="gig-entry">24 Aug - <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">Polygon Tag 3, Prague, CZ</a></p>
+                    <p class="gig-entry">29 Dec - <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">Polygon Emergency Crew 2, Ankali, CZ</a></p>
+                    <p class="gig-entry">20 Aug - <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">Polygon w/ Ilian Tape CZ</a></p>
+                    <p class="gig-entry">09 Jun - <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">POLYGON NACHT 12, Ankali, Prague, CZ</a></p>
+                    <p class="gig-entry">21 Apr - Come-in, Neone, Prague, CZ</p>
+                </div>
+            </div>
+
+            <div class="year-block" style="border-bottom:none;">
+                <div class="year-toggle" data-year="2017">
+                    <span>2017</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">Hiatus — Rotterdam and Lausanne</p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="2016">
+                    <span>2016</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">31 Dec - Velvet NYE, Prague, CZ</p>
+                    <p class="gig-entry">03 Dec - <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">Balance pres. Polygon IfZ, DE</a></p>
+                    <p class="gig-entry">02 Sep - <a href="https://goout.net/cs/cukr-marvin-grein+nathan-solo+dalsi/szencnd/" target="_blank" rel="noopener">CUKR 1, Komedie, Prague, CZ</a></p>
+                    <p class="gig-entry">20 Aug - <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">Polygon w/ Ilian Tape / CZ</a></p>
+                    <p class="gig-entry">30 Jun - <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">Polygon TAG 1, Prague, CZ</a></p>
+                    <p class="gig-entry">19 Jul - STALIN, BFF Nathan Solo, CZ</p>
+                    <p class="gig-entry">27 Nov - Smíchovská náplavka, Prague, CZ</p>
+                    <p class="gig-entry">31 Oct - PALASTNACHT 2, Prague, CZ</p>
+                    <p class="gig-entry">02 Oct - <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">POLYGON w/ DINO SABATINI, Prague</a></p>
+                    <p class="gig-entry">25 Sep - Monument Lights, Prague, CZ</p>
+                    <p class="gig-entry">09 Sep - Sound of Letná, Prague, CZ</p>
+                    <p class="gig-entry">22 Aug - <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">Polygon with Levon Vincent, CZ</a></p>
+                    <p class="gig-entry">01 Aug - Hangover, Prague, CZ</p>
+                    <p class="gig-entry">18 Jul - <a href="https://ra.co/clubs/102165" target="_blank" rel="noopener">Zeitgeist 2 at Vlkova 26 / Prague</a></p>
+                    <p class="gig-entry">26 Jun - <a href="https://ra.co/clubs/102165" target="_blank" rel="noopener">Zeitgeist 1 at Vlkova 26 / Prague</a></p>
+                    <p class="gig-entry">29 May - RAMEN & TAKOYAKI w/ Nathan Solo, CZ</p>
+                    <p class="gig-entry">13 May - <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">POLYGON NACHT 8, Brno, CZ</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="2015">
+                    <span>2015</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">— <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">POLYGON w/ KARENN live [UK], Prague</a></p>
+                    <p class="gig-entry">— <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">POLYGON w/ TOMMY FOUR SEVEN [UK], Prague</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="2014">
+                    <span>2014</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">— <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">POLYGON w/ ALEX.DO, Prague</a></p>
+                    <p class="gig-entry">— <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">POLYGON w/ RØDHÅD, Prague</a></p>
+                    <p class="gig-entry">— <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">POLYGON w/ RECONDITE live, Prague</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="2013">
+                    <span>2013</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="gig-entry">— <a href="https://ra.co/promoters/36615" target="_blank" rel="noopener">POLYGON NACHT 4 feat STRSFR, Prague</a></p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RELEASES + MERCH -->
+        <div class="releases">
+            <p class="col-header">RELEASES</p>
+
+            <div class="year-block">
+                <div class="year-toggle open-by-default" data-year="r2026">
+                    <span>2026</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="release-entry">Couronne d'or, RHB VA (REH004) <a
+                            href="https://soundcloud.com/rehbellen/nathan-solo-couronne-dor"
+                            target="_blank">Link to Couronne d'or</a></p>
+                    <p class="release-entry">Neptune, Axaminer Sampler vol.11 <a
+                            href="https://axaminerrecords.bandcamp.com/album/various-artist-axaminer-sampler-vol-11?t=8"
+                            target="_blank">Link to Neptune</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="r2025">
+                    <span>2025</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="release-entry">Theropodos, Pulserec <a
+                            href="https://pulserecords.bandcamp.com/album/theropodos" target="_blank">Link to EP</a></p>
+                    <p class="release-entry">Kickdrums for Palestine VA <a
+                            href="https://kdfp.bandcamp.com/album/kick-drums-for-palestine-fundraiser-against-famine"
+                            target="_blank">Link to Thirst</a></p>
+                    <p class="release-entry">Remix for e-garbage, Pulserec <a
+                            href="https://pulserecords.bandcamp.com/track/virus-bat-nathan-solo-remix"
+                            target="_blank">Link to virus.bat</a></p>
+                    <p class="release-entry">Remix for Giri, Domino Doge <a
+                            href="https://dominodoge.bandcamp.com/track/giri-il-primo-fantasma-nathan-solo-remix"
+                            target="_blank">Link to Primo Fantasma</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="r2024">
+                    <span>2024</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="release-entry">Audio Research Tactics, Pulserec. <a
+                            href="https://pulserecords.bandcamp.com/album/audio-research-tactics" target="_blank">Link
+                            to Bandcamp</a></p>
+                    <p class="release-entry">Mixtape at Tracklisting <a
+                            href="https://soundcloud.com/tracklistings3-0/tracklistings-mixtape-688"
+                            target="_blank">Link to Soundcloud</a></p>
+                    <p class="release-entry">Pulse VA 2, Pulserec <a
+                            href="https://pulserecords.bandcamp.com/track/ritual-dance" target="_blank">Link to Ritual
+                            Dance</a></p>
+                    <p class="release-entry">Pulse VA 3, Pulserec <a
+                            href="https://pulserecords.bandcamp.com/track/praktik" target="_blank">Link to Praktik</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="r2023">
+                    <span>2023</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="release-entry">Pulse VA 1, Pulserec <a
+                            href="https://pulserecords.bandcamp.com/track/killed" target="_blank">Link to Killed</a></p>
+                    <p class="release-entry">Remix for Entelechia <a
+                            href="https://pulserecords.bandcamp.com/track/gaya-scienza-nathan-solo-remix"
+                            target="_blank">Link to Gaya Scienza</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="r2021">
+                    <span>2021</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="release-entry">Ministry of Anxiety Album <a
+                            href="https://nathansolo.bandcamp.com/album/ministry-of-anxiety" target="_blank">Link to
+                            Bandcamp</a></p>
+                    <p class="release-entry">Remix for Euclio, Krmelec Rec. <a
+                            href="https://krmelec.bandcamp.com/track/stopover-nathan-solo-remix" target="_blank">Link to
+                            Bandcamp</a></p>
+                    <p class="release-entry">Transporta Records VA <a
+                            href="https://transportarecords.bandcamp.com/track/at-work-05" target="_blank">Link to At
+                            Work 05</a></p>
+                    <p class="release-entry">Connection Failures Album <a
+                            href="https://transportarecords.bandcamp.com/track/at-work-05" target="_blank">Link to Mega
+                            Fun Records</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="r2020">
+                    <span>2020</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="release-entry">Selected Works 5 VA, Beef Records <a
+                            href="https://beefrecords.bandcamp.com/track/hidden-memory" target="_blank">Link to
+                            Bandcamp</a></p>
+                    <p class="release-entry">Black Acid, Dirty Corner Records <a
+                            href="https://nathansolo.bandcamp.com/album/black-acid" target="_blank">Link to Bandcamp</a>
+                    </p>
+                    <p class="release-entry">XYZ Tape 2020, XYZ Project <a
+                            href="https://xyzproject.bandcamp.com/track/nathan-solo-huemann" target="_blank">Link to
+                            Bandcamp</a></p>
+                </div>
+            </div>
+
+            <div class="year-block">
+                <div class="year-toggle" data-year="r2019">
+                    <span>2019</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="release-entry">Remix for Avsluta, XYZ Project <a
+                            href="https://xyzproject.bandcamp.com/track/absent-corporeality-nathan-solo-remix"
+                            target="_blank">Link to Bandcamp</a></p>
+                    <p class="release-entry">XYZ Tape 2019 <a
+                            href="https://xyzproject.bandcamp.com/track/time-travels-in-my-head" target="_blank">Link to
+                            Time Travels In My Head</a></p>
+                    <p class="release-entry">Neo Violence VA20 <a
+                            href="https://xyzproject.bandcamp.com/track/time-travels-in-my-head" target="_blank">Link to
+                            Forgotten Scent</a></p>
+                </div>
+            </div>
+
+            <div class="year-block" style="border-bottom:none;">
+                <div class="year-toggle" data-year="r2016">
+                    <span>2016–17</span><span class="year-arrow">▶</span>
+                </div>
+                <div class="year-content">
+                    <p class="release-entry">Polygon VA 2 <a
+                            href="https://soundcloud.com/polygonpolygon/nathan-solo-saturn?in=polygonpolygon/sets/ordovik-1"
+                            target="_blank">Link to Saturn</a></p>
+                    <p class="release-entry">Polygon VA 1 <a
+                            href="https://soundcloud.com/polygonpolygon/nathan-solo-higgs-bossons?in=polygonpolygon/sets/cambirum"
+                            target="_blank">Link to Higgs Bossons</a></p>
+                </div>
+            </div>
+
+            <!-- PRESS -->
+            <div class="merch-albums">
+                <p class="merch-label">PRESS</p>
+                <p class="release-entry"><a href="https://www.instagram.com/manifestorawculture/p/DVfr-FfDLl4" target="_blank">Manifesto Raw Culture — Artist introduction</a></p>
+                <p class="release-entry"><a href="https://sceneid.net/switzerland/interviews/nathan-solo" target="_blank">SCENE:ID — Interview: Octatrack Triggers, Chance Rasters, and Linear Compositions Live</a></p>
+                <p class="release-entry"><a href="https://groove.de/2021/07/28/juli-2021-die-essenziellen-alben-teil-1/" target="_blank">Groove.de — Juli 2021: Die essenziellen Alben</a></p>
+                <p class="release-entry"><a href="https://inverted-audio.com/visual/music-video-nathan-solo-gold/" target="_blank">Inverted Audio — Music Video Premiere: 'Gold'</a></p>
+                <p class="release-entry"><a href="https://www.fullmoonzine.cz/3-na-3-virtual-healing-covid19-antidote/" target="_blank">Full Moon Magazine — 3 na 3: Virtual Healing / Covid19 Antidote</a></p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="profile-photo" id="profilePhoto"></div>
+
+    <button id="topButton" class="top-button" onclick="scrollToTop()">
+        <p>↑</p>
+    </button>
+
+    <footer class="footer">
+        © 2012 — 2026, Nathan Solo - V5.1 (Oct 2026) - <a href="https://matejmoravec.com" target="_blank">made by :
+            matejmoravec.com</a> with the help of Claude Code AI.<br>
+        Registered member of <a href="https://www.prsformusic.com" target="_blank" rel="noopener">PRS for Music</a> (UK).
+    </footer>
+
+    <script>
+        // ── Scroll to top ──
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        window.addEventListener('scroll', function() {
+            const button = document.getElementById('topButton');
+            button.classList.toggle('show', window.scrollY > 300);
+        });
+
+        // ── Year accordion ──
+        document.querySelectorAll('.year-toggle').forEach(toggle => {
+            const content = toggle.nextElementSibling;
+            const arrow = toggle.querySelector('.year-arrow');
+
+            if (toggle.classList.contains('open-by-default')) {
+                content.classList.add('open');
+                arrow.classList.add('open');
+            }
+
+            toggle.addEventListener('click', () => {
+                const isOpen = content.classList.contains('open');
+                content.classList.toggle('open', !isOpen);
+                arrow.classList.toggle('open', !isOpen);
+            });
+        });
+
+        // ── Bouncy avatar with edge-collision image/size change ──
+        document.addEventListener("DOMContentLoaded", function() {
+            const photo = document.getElementById("profilePhoto");
+
+            // ── Auto-detect how many images exist in /pictures/ ──
+            // Looks for pictures/image1.jpg, image2.jpg, ... stops at first missing one.
+            // Add or remove images freely — no code changes needed, just keep them numbered with no gaps.
+            const IMAGE_FOLDER = "../Images/";
+            const IMAGE_EXT = ".jpg"; // change to .png or .jpeg if needed
+            let validImages = [];
+            let currentImageIndex = -1;
+
+            function probeImages(index) {
+                const img = new Image();
+                img.onload = function() {
+                    validImages.push(IMAGE_FOLDER + "image" + index + IMAGE_EXT);
+                    probeImages(index + 1);
+                };
+                img.onerror = function() {
+                    // stop probing — reached the end of the numbered sequence
+                    if (validImages.length > 0) {
+                        photo.style.backgroundImage = "url('" + validImages[0] + "')";
+                        currentImageIndex = 0;
+                    }
+                };
+                img.src = IMAGE_FOLDER + "image" + index + IMAGE_EXT;
+            }
+            probeImages(1);
+
+            function changeImageOnHit() {
+                if (validImages.length < 2) return; // nothing to switch to
+                let next;
+                do {
+                    next = Math.floor(Math.random() * validImages.length);
+                } while (next === currentImageIndex);
+                currentImageIndex = next;
+                photo.style.backgroundImage = "url('" + validImages[next] + "')";
+            }
+
+            // ── Fixed size (no change on hit) ──
+            const baseSizeVh = window.innerWidth <= 770 ? 14.625 : 29.25;
+
+            // ── Movement ──
+            let size = window.innerHeight * (baseSizeVh / 100);
+            let x = 100;
+            let y = 100;
+
+            const baseVx = 1.5;
+            const baseVy = 1.5;
+            let vx = baseVx;
+            let vy = baseVy;
+            let boostEndTime = 0;
+
+            function onEdgeHit() {
+                changeImageOnHit();
+            }
+
+            function movePhoto() {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+
+                if (x <= 0) { x = 0; vx = Math.abs(vx); onEdgeHit(); }
+                if (x + size >= w) { x = w - size; vx = -Math.abs(vx); onEdgeHit(); }
+                if (y <= 0) { y = 0; vy = Math.abs(vy); onEdgeHit(); }
+                if (y + size >= h) { y = h - size; vy = -Math.abs(vy); onEdgeHit(); }
+
+                x += vx;
+                y += vy;
+
+                const now = Date.now();
+                if (now >= boostEndTime) {
+                    if (Math.abs(vx) > baseVx) vx = vx * 0.98 + Math.sign(vx) * baseVx * 0.02;
+                    if (Math.abs(vy) > baseVy) vy = vy * 0.98 + Math.sign(vy) * baseVy * 0.02;
+                }
+
+                photo.style.left = x + "px";
+                photo.style.top = y + "px";
+                requestAnimationFrame(movePhoto);
+            }
+
+            function applyBoost(clientX, clientY) {
+                const rect = photo.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                const dx = centerX - clientX;
+                const dy = centerY - clientY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance > 0 && distance < 180) {
+                    const force = (180 - distance) / 50;
+                    vx += (dx / distance) * force;
+                    vy += (dy / distance) * force;
+                    boostEndTime = Date.now() + 100;
+                }
+            }
+
+            document.addEventListener('mousemove', e => applyBoost(e.clientX, e.clientY));
+
+            // ── Touch: tapping the ball sends it off in a new direction, away from the finger ──
+            function applyTouch(clientX, clientY) {
+                const rect = photo.getBoundingClientRect();
+                const dx = rect.left + rect.width / 2 - clientX;
+                const dy = rect.top + rect.height / 2 - clientY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance > rect.width / 2 + 30) return; // only when the ball itself is touched
+                // dead-centre tap: pick a random direction
+                const angle = distance > 0 ? Math.atan2(dy, dx) : Math.random() * Math.PI * 2;
+                const speed = 6;
+                // keep each axis at least at cruising speed so it settles back into its usual diagonal drift
+                vx = (Math.cos(angle) < 0 ? -1 : 1) * Math.max(Math.abs(Math.cos(angle)) * speed, baseVx);
+                vy = (Math.sin(angle) < 0 ? -1 : 1) * Math.max(Math.abs(Math.sin(angle)) * speed, baseVy);
+                boostEndTime = Date.now() + 150;
+            }
+            document.addEventListener('touchstart', e => {
+                for (const t of e.changedTouches) applyTouch(t.clientX, t.clientY);
+            }, { passive: true });
+            document.addEventListener('touchmove', e => {
+                for (const t of e.changedTouches) applyBoost(t.clientX, t.clientY);
+            }, { passive: true });
+            movePhoto();
+        });
+    </script>
+<script>
+// Builds the e-mail address only when a visitor clicks, so it is not in the page for spam bots.
+document.querySelectorAll(".js-mail").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.location.href = "mai" + "lto:" + a.dataset.u + "@" + a.dataset.d.split("").reverse().join("");
+    });
+});
+</script>
+<script>
+document.getElementById("heroClip").addEventListener("click",function(){
+  var f=document.createElement("iframe");
+  f.src="https://www.youtube.com/embed/9ZhgAdzYvOc?autoplay=1&rel=0";
+  f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;
+  this.replaceChildren(f);
+},{once:true});
+window.addEventListener("scroll",function(){
+  document.getElementById("profilePhoto").classList.toggle("away",window.scrollY>window.innerHeight*0.6);
+});
+</script>
+</body>
+
+
+</html>
