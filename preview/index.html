@@ -619,6 +619,18 @@
         .av-toggle{background:none;border:0;color:#fff;font-family:inherit;font-size:17px;letter-spacing:-0.01em;text-decoration:underline;padding:10px 0 0;cursor:pointer}
         .av-toggle:hover{color:#FF3000}
         .av-section{margin-top:40px}
+    
+        /* ── v5 ── */
+        .seemore{margin:0;font-family:monospace;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+        .seemore a,.seemore a:hover{color:rgba(0,0,0,.5);text-decoration:none}
+        .big-actions{display:block;margin:22px 0 0}
+        .big-actions a.big{display:block;font-size:8.6vw;line-height:1.08;letter-spacing:-0.035em;color:#000;text-decoration:none;white-space:nowrap}
+        .big-actions a.big i{font-style:normal;color:#FF3000}
+        .big-actions a.big:hover{color:#FF3000}
+        .big-actions a.sub{display:block;font-family:monospace;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#000;text-decoration:underline;margin:4px 0 18px}
+        .big-actions a.sub:hover{color:#FF3000}
+        #listen{margin-top:0}
+        @media (min-width:771px){.big-actions a.big{font-size:52px}}
     </style>
 </head>
 
@@ -631,8 +643,8 @@
 
         <div class="car" id="car">
             <button class="slide" data-kind="yt" data-id="9ZhgAdzYvOc" data-bg="https://i.ytimg.com/vi/9ZhgAdzYvOc/hqdefault.jpg" aria-label="Play live set at HÖR Berlin"><span class="in"><span class="k">LIVE SET · YOUTUBE</span><span class="t">HÖR<br>Berlin</span><span class="p">Play</span></span></button>
-            <button class="slide" data-kind="yt" data-id="WzzAEtYW5hA" data-bg="https://i.ytimg.com/vi/WzzAEtYW5hA/hqdefault.jpg" aria-label="Play live set at Lakeside Basement"><span class="in"><span class="k">LIVE SET · YOUTUBE</span><span class="t">Lakeside<br>Basement</span><span class="p">Play</span></span></button>
-            <button class="slide" data-kind="mc" data-bg="../Images/image11.jpg" data-id="%2FSOL-000000%2Fnathan-solo-liveset-at-gram-records-prague-dec-2023%2F" aria-label="Play live set at Gram Records"><span class="in"><span class="k">LIVE SET · MIXCLOUD</span><span class="t">Gram<br>Records</span><span class="p">Play</span></span></button>
+            <button class="slide" data-kind="yt" data-id="WzzAEtYW5hA" data-bg="https://i.ytimg.com/vi/WzzAEtYW5hA/hq2.jpg" aria-label="Play live set at Lakeside Basement"><span class="in"><span class="k">LIVE SET · YOUTUBE</span><span class="t">Lakeside<br>Basement</span><span class="p">Play</span></span></button>
+            <button class="slide" data-kind="yt" data-id="f2MDM8TaErU" data-bg="https://i.ytimg.com/vi/f2MDM8TaErU/hq2.jpg" aria-label="Play live set at Gram Records"><span class="in"><span class="k">LIVE SET · YOUTUBE</span><span class="t">Gram<br>Records</span><span class="p">Play</span></span></button>
         </div>
         <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
         <a class="btn-book js-mail" href="#contact" data-u="solo.catalogue" data-d="moc.liamg">Booking</a>
@@ -647,12 +659,13 @@
         <p class="bar">PLAYED</p>
         <div class="marq" aria-label="Played: La Gravière, Pyxis, Festival Interstellaire, MSBWB, Cross Club Prague, Fuchs2, Le Zoo / L'Usine, HÖR Berlin, Institut für Zukunft, Lunchmeat Festival"><span class="tr"><span>La Gravière<em>/</em>Pyxis<em>/</em>Festival Interstellaire<em>/</em>MSBWB<em>/</em>Cross Club Prague<em>/</em>Fuchs2 Prague<em>/</em>Le Zoo / L'Usine Geneva<em>/</em>HÖR Berlin<em>/</em>Institut für Zukunft Leipzig<em>/</em>Lunchmeat Festival<em>/</em>Folnui Geneva<em>/</em>Animal Social Lyon<em>/</em></span><span aria-hidden="true">La Gravière<em>/</em>Pyxis<em>/</em>Festival Interstellaire<em>/</em>MSBWB<em>/</em>Cross Club Prague<em>/</em>Fuchs2 Prague<em>/</em>Le Zoo / L'Usine Geneva<em>/</em>HÖR Berlin<em>/</em>Institut für Zukunft Leipzig<em>/</em>Lunchmeat Festival<em>/</em>Folnui Geneva<em>/</em>Animal Social Lyon<em>/</em></span></span></div>
         <p class="bar end"></p>
-        <p class="seemore"><a href="#shows">See more</a></p>
+        <p class="seemore"><a href="#shows">SEE MORE</a></p>
 
         <nav class="big-actions">
-            <a href="https://drive.google.com/drive/folders/1Jk-ggkNWmkN3DXP2xkK7u6oQLh5hCty0?usp=sharing" target="_blank"><b>Presskit</b><span>Download data</span></a>
-            <a href="../linear-compositions/"><b>AV</b><span>Linear Compositions</span></a>
-            <a href="#listen"><b>Releases</b><span>Listen</span></a>
+            <a class="big" href="https://drive.google.com/drive/folders/1Jk-ggkNWmkN3DXP2xkK7u6oQLh5hCty0?usp=sharing" target="_blank">Download presskit <i>&#8595;</i></a>
+            <a class="big" href="#listen">Listen <i>&#8594;</i></a>
+            <a class="sub" href="#releases">All releases</a>
+            <a class="big" href="../linear-compositions/">Linear Compositions <i>&#8594;</i></a>
         </nav>
         <p class="socials">
             <a href="https://soundcloud.com/nathansolo" target="_blank">Soundcloud</a>
@@ -665,10 +678,8 @@
             <a href="https://mixcloud.com/SOL-000000/" target="_blank">Mixcloud</a>
         </p>
         </div>
-        <section id="about" class="about-section" style="margin-top:56px">
-            <p class="perex">
-                Hypnotic minimal and dub techno with elements of acid, played live on hardware.
-            </p>
+        <section id="about" class="about-section" style="margin-top:40px">
+            <p class="bar" style="margin-top:0;margin-bottom:14px">ABOUT</p>
             <p class="paragraph">
                 Nathan Solo plays hypnotic minimal and dub techno with elements of acid, entirely live and with no laptop. His setup is an Elektron Octatrack and Syntakt, a modular synthesizer, an OTO Boum and an effects pedal. Patterns are built, stretched and broken in real time, drifting between techno, electro, ambient and dub. Sets run from one hour to two, and his longest live jam lasted five hours.
             </p>
@@ -715,7 +726,7 @@
 
     <!-- ── LISTEN SECTION ── -->
     <section class="listen-section">
-        <p class="listen-label" id="listen">LISTEN</p>
+        <p class="bar" id="listen">LISTEN</p>
         <div class="listen-grid">
             
 		<div class="listen-item">
@@ -1038,7 +1049,7 @@
         </div>
 
         <!-- RELEASES + MERCH -->
-        <div class="releases">
+        <div class="releases" id="releases">
             <p class="col-header">RELEASES</p>
 
             <div class="year-block">
