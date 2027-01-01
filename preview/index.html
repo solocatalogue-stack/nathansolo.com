@@ -540,41 +540,53 @@
         }
 
 
-        /* ── BOOKER HERO ── */
-        .hero-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-right:56px; }
-        .hero-title { font-size:10vh; line-height:10vh; letter-spacing:-0.5px; margin:0; }
-        .hero-title a, .hero-title a:visited { color:#FF3000; text-decoration:none; }
-        .hero-title a:hover { color:#fff; background:#FF3000; }
-        .hero-sub { font-size:17px; line-height:20px; margin:10px 0 0; max-width:680px; }
-        .hero-clip { position:relative; margin:24px 0 0; max-width:640px; background:#000; aspect-ratio:16/9; overflow:hidden; cursor:pointer; border:0; padding:0; width:100%; display:block; }
-        .hero-clip img { width:100%; height:100%; object-fit:cover; display:block; opacity:.85; }
-        .hero-clip iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-        .hero-clip .play { position:absolute; left:0; bottom:0; background:#FF3000; color:#fff; font-family:inherit; font-size:20px; letter-spacing:-0.3px; padding:10px 16px; }
-        .hero-label { font-family:monospace; font-size:11px; letter-spacing:1px; font-weight:700; margin:36px 0 8px; padding-bottom:8px; border-bottom:2px solid #000; }
-        .hero-dates .d { display:block; font-size:7.2vw; line-height:.95; letter-spacing:-0.5px; color:#000; text-decoration:none; margin:0; }
+        /* ── BOOKER HERO v2 ── */
+        .hero-title { font-size:13vw; line-height:.95; letter-spacing:-0.04em; margin:0; white-space:nowrap; font-weight:normal; }
+        .hero-sub { font-size:5.2vw; line-height:1.05; letter-spacing:-0.02em; margin:6px 0 0; white-space:nowrap; }
+        .hero-desc { font-size:17px; line-height:20px; margin:10px 0 0; max-width:560px; }
+        .car { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; margin:22px -10px 0; padding:0 10px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+        .car::-webkit-scrollbar { display:none; }
+        .slide { flex:0 0 84%; scroll-snap-align:start; position:relative; aspect-ratio:16/9; background:#000; color:#fff; border:0; padding:0; text-align:left; font-family:inherit; cursor:pointer; overflow:hidden; }
+        .slide .in { position:absolute; inset:0; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between; }
+        .slide .k { font-family:monospace; font-size:11px; letter-spacing:1px; color:#FF3000; }
+        .slide .t { font-size:9vw; line-height:.92; letter-spacing:-0.03em; }
+        .slide .p { align-self:flex-start; background:#FF3000; color:#fff; border-radius:99px; padding:6px 16px 7px; font-size:17px; letter-spacing:-0.01em; }
+        .slide iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#000; }
+        .slide.mc { aspect-ratio:16/9; }
+        .dots { display:flex; gap:6px; margin:10px 0 0; }
+        .dots i { width:7px; height:7px; border-radius:50%; border:1.5px solid #000; display:block; }
+        .dots i.on { background:#FF3000; border-color:#FF3000; }
+        .btn-book { display:block; margin:14px 0 0; background:#FF3000; color:#fff !important; text-align:center; text-decoration:none; font-size:8vw; line-height:1; letter-spacing:-0.03em; padding:12px 0 14px; border-radius:99px; }
+        .btn-book:hover { background:#000; }
+        .bar { font-family:monospace; font-size:11px; letter-spacing:1px; font-weight:700; margin:30px 0 8px; padding-bottom:8px; border-bottom:2px solid #000; }
+        .bar.end { margin:0; border:0; border-top:2px solid #000; padding:0; height:0; }
+        .hero-dates .d { display:block; font-size:7.4vw; line-height:1; letter-spacing:-0.03em; color:#000; text-decoration:none; white-space:nowrap; }
         .hero-dates .d span { color:#FF3000; }
         .hero-dates a.d:hover span { color:#fff; background:#FF3000; }
-        .played { font-size:17px; line-height:22px; margin:14px 0 0; max-width:680px; }
-        .played b { font-family:monospace; font-size:11px; letter-spacing:1px; margin-right:6px; }
-        .big-actions { margin:28px 0 0 -4px; }
-        .big-actions a { display:block; font-size:10vw; line-height:.92; letter-spacing:-0.5px; color:#000; text-decoration:none; }
+        .hero-dates { padding:0 0 10px; }
+        .marq { overflow:hidden; white-space:nowrap; font-size:7.4vw; line-height:1; letter-spacing:-0.03em; padding:2px 0 10px; }
+        .marq .tr { display:inline-block; padding-left:0; animation:mq 38s linear infinite; }
+        .marq:hover .tr { animation-play-state:paused; }
+        .marq em { font-style:normal; color:#FF3000; padding:0 .35em; }
+        @keyframes mq { to { transform:translateX(-50%); } }
+        @media (prefers-reduced-motion:reduce){ .marq .tr{animation:none} }
+        .big-actions { margin:22px 0 0 -2px; }
+        .big-actions a { display:block; font-size:8.6vw; line-height:1.02; letter-spacing:-0.035em; color:#000; text-decoration:none; white-space:nowrap; }
         .big-actions a span { color:#FF3000; }
         .big-actions a:hover span { color:#fff; background:#FF3000; }
-        .socials { font-family:monospace; font-size:12px; letter-spacing:.5px; margin:28px 0 0; display:flex; flex-wrap:wrap; gap:4px 14px; }
-        .socials a { color:#FF3000; text-decoration:none; }
-        .socials a:hover { color:#fff; background:#FF3000; }
+        .socials { margin:18px 0 0; display:flex; flex-wrap:wrap; gap:8px; }
+        .socials a { background:#FF3000; color:#fff; text-decoration:none; font-size:15px; letter-spacing:-0.01em; padding:5px 14px 6px; border-radius:99px; }
+        .socials a:hover { background:#000; }
         .epk-button{position:absolute !important;}
         @media (min-width:771px){
-            .hero-title{font-size:10vh;line-height:10vh}
-            .hero-dates .d{font-size:6.2vh;line-height:1}
-            .big-actions a{font-size:10vh}
+            .hero{max-width:720px}
+            .hero-title{font-size:88px} .hero-sub{font-size:36px}
+            .slide{flex-basis:560px} .slide .t{font-size:64px}
+            .btn-book{font-size:44px} .hero-dates .d,.marq{font-size:44px}
+            .big-actions a{font-size:52px}
+            .car{margin:22px 0 0;padding:0}
         }
-        @media (max-width:770px){
-            .hero-title{font-size:13vw;line-height:12vw}
-            .hero-dates .d{font-size:8.2vw}
-            .big-actions a{font-size:11.5vw}
-            .profile-photo{width:9vh !important;height:9vh !important;}
-        }
+        @media (max-width:770px){ .profile-photo{width:9vh !important;height:9vh !important;} }
         .profile-photo{transition:opacity .4s;}
         .profile-photo.away{opacity:0;}
     </style>
@@ -582,27 +594,34 @@
 
 <body>
     <main class="main">
-        <header class="hero-top">
-            <h1 class="hero-title">Nathan Solo <a href="#contact" class="js-mail" data-u="solo.catalogue" data-d="moc.liamg">Booking</a></h1>
-        </header>
-        <p class="hero-sub">Hardware techno live act and DJ from Lausanne. Laptop-free sets on machines, 1 to 5 hours, plus audio-reactive AV shows.</p>
+        <div class="hero">
         <a href="../epk" class="epk-button">EPK</a>
+        <h1 class="hero-title">Nathan Solo</h1>
+        <p class="hero-sub">Live set <span style="color:#FF3000">&amp;</span> DJ</p>
+        <p class="hero-desc">Hypnotic minimal and dub techno with elements of acid, played live on machines with no laptop.</p>
 
-        <button class="hero-clip" id="heroClip" aria-label="Play live set at HÖR Berlin">
-            <img src="../Images/image18.jpg" alt="Nathan Solo playing live on hardware" style="object-position:center 60%">
-            <span class="play">▶ Watch a live set</span>
-        </button>
+        <div class="car" id="car">
+            <button class="slide" data-kind="yt" data-id="9ZhgAdzYvOc" aria-label="Play live set at HÖR Berlin"><span class="in"><span class="k">LIVE SET · YOUTUBE</span><span class="t">HÖR<br>Berlin</span><span class="p">▶ Play</span></span></button>
+            <button class="slide" data-kind="yt" data-id="WzzAEtYW5hA" aria-label="Play live set at Lakeside Basement"><span class="in"><span class="k">LIVE SET · YOUTUBE</span><span class="t">Lakeside<br>Basement</span><span class="p">▶ Play</span></span></button>
+            <button class="slide" data-kind="mc" data-id="%2FSOL-000000%2Fnathan-solo-liveset-at-gram-records-prague-dec-2023%2F" aria-label="Play live set at Gram Records"><span class="in"><span class="k">LIVE SET · MIXCLOUD</span><span class="t">Gram<br>Records</span><span class="p">▶ Play</span></span></button>
+        </div>
+        <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+        <a class="btn-book js-mail" href="#contact" data-u="solo.catalogue" data-d="moc.liamg">Booking</a>
 
-        <p class="hero-label">NEXT SHOWS</p>
+        <p class="bar">NEXT SHOWS</p>
         <div class="hero-dates">
             <a class="d" href="https://www.usineagaz.ch" target="_blank" rel="noopener">27 Feb <span>Usine à Gaz, Nyon</span></a>
             <a class="d" href="https://www.elysia.ch/" target="_blank" rel="noopener">27 Mar <span>Elysia, Basel</span></a>
         </div>
-        <p class="played"><b>PLAYED</b>La Gravière, Pyxis, Festival Interstellaire, MSBWB, Cross Club Prague, HÖR Berlin</p>
+        <p class="bar end"></p>
+
+        <p class="bar">PLAYED</p>
+        <div class="marq" aria-label="Played: La Gravière, Pyxis, Festival Interstellaire, MSBWB, Cross Club Prague, Fuchs2, Le Zoo / L'Usine, HÖR Berlin, Institut für Zukunft, Lunchmeat Festival"><span class="tr"><span>La Gravière<em>/</em>Pyxis<em>/</em>Festival Interstellaire<em>/</em>MSBWB<em>/</em>Cross Club Prague<em>/</em>Fuchs2 Prague<em>/</em>Le Zoo / L'Usine Geneva<em>/</em>HÖR Berlin<em>/</em>Institut für Zukunft Leipzig<em>/</em>Lunchmeat Festival<em>/</em>Folnui Geneva<em>/</em>Animal Social Lyon<em>/</em></span><span aria-hidden="true">La Gravière<em>/</em>Pyxis<em>/</em>Festival Interstellaire<em>/</em>MSBWB<em>/</em>Cross Club Prague<em>/</em>Fuchs2 Prague<em>/</em>Le Zoo / L'Usine Geneva<em>/</em>HÖR Berlin<em>/</em>Institut für Zukunft Leipzig<em>/</em>Lunchmeat Festival<em>/</em>Folnui Geneva<em>/</em>Animal Social Lyon<em>/</em></span></span></div>
+        <p class="bar end"></p>
 
         <nav class="big-actions">
-            <a href="https://drive.google.com/drive/folders/1Jk-ggkNWmkN3DXP2xkK7u6oQLh5hCty0?usp=sharing" target="_blank">Presskit <span>EPK</span></a>
-            <a href="../linear-compositions/">AV <span>Linear Compositions</span></a>
+            <a href="https://drive.google.com/drive/folders/1Jk-ggkNWmkN3DXP2xkK7u6oQLh5hCty0?usp=sharing" target="_blank"><span>Presskit</span></a>
+            <a href="../linear-compositions/">Linear <span>Compositions</span></a>
             <a href="#listen">Listen <span>Releases</span></a>
         </nav>
         <p class="socials">
@@ -615,9 +634,10 @@
             <a href="https://ra.co/dj/nathansolo" target="_blank">RA</a>
             <a href="https://mixcloud.com/SOL-000000/" target="_blank">Mixcloud</a>
         </p>
+        </div>
         <section id="about" class="about-section" style="margin-top:56px">
             <p class="perex">
-                Nathan Solo is a hardware techno live act and DJ based in Lausanne, with roots in Prague's warehouse scene.
+                Hypnotic minimal and dub techno with elements of acid, played live on hardware.
             </p>
             <p class="paragraph">
                 His live sets are played entirely on machines, with no laptop: Elektron Octatrack and Syntakt, a modular
@@ -1147,7 +1167,7 @@
 
     </div>
 
-    <div class="profile-photo" id="profilePhoto"></div>
+    
 
     <button id="topButton" class="top-button" onclick="scrollToTop()">
         <p>↑</p>
@@ -1189,6 +1209,7 @@
         // ── Bouncy avatar with edge-collision image/size change ──
         document.addEventListener("DOMContentLoaded", function() {
             const photo = document.getElementById("profilePhoto");
+            if (!photo) return;
 
             // ── Auto-detect how many images exist in /pictures/ ──
             // Looks for pictures/image1.jpg, image2.jpg, ... stops at first missing one.
@@ -1317,14 +1338,23 @@ document.querySelectorAll(".js-mail").forEach(function (a) {
 });
 </script>
 <script>
-document.getElementById("heroClip").addEventListener("click",function(){
-  var f=document.createElement("iframe");
-  f.src="https://www.youtube.com/embed/9ZhgAdzYvOc?autoplay=1&rel=0";
-  f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;
-  this.replaceChildren(f);
-},{once:true});
+document.querySelectorAll("#car .slide").forEach(function(sl){
+  sl.addEventListener("click",function(){
+    if(sl.querySelector("iframe"))return;
+    var f=document.createElement("iframe");
+    if(sl.dataset.kind==="yt"){f.src="https://www.youtube.com/embed/"+sl.dataset.id+"?autoplay=1&rel=0";}
+    else{f.src="https://www.mixcloud.com/widget/iframe/?feed="+sl.dataset.id+"&hide_cover=1&dark=1&autoplay=1";}
+    f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;
+    sl.appendChild(f);
+  });
+});
+var car=document.getElementById("car"),dots=document.querySelectorAll("#dots i");
+car.addEventListener("scroll",function(){
+  var i=Math.round(car.scrollLeft/(car.scrollWidth/3));
+  dots.forEach(function(d,k){d.classList.toggle("on",k===i)});
+});
 window.addEventListener("scroll",function(){
-  document.getElementById("profilePhoto").classList.toggle("away",window.scrollY>window.innerHeight*0.6);
+  
 });
 </script>
 </body>
